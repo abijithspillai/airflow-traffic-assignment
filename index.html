@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Traffic Management Pipeline - Airflow Simulation</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f4f6f9;
+text-align:center;
+}
+
+h1{
+color:#333;
+}
+
+.pipeline{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:40px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.task{
+padding:20px;
+width:180px;
+background:white;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+background:#2c7be5;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1a5edb;
+}
+
+.log{
+margin-top:30px;
+background:white;
+padding:20px;
+width:70%;
+margin-left:auto;
+margin-right:auto;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+text-align:left;
+height:200px;
+overflow:auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Traffic Management Workflow (Airflow DAG Simulation)</h1>
+
+<div class="pipeline">
+
+<div class="task">Extract Traffic Data</div>
+<div class="task">Process Traffic Data</div>
+<div class="task">Store Metrics</div>
+<div class="task">Alert Control</div>
+
+</div>
+
+<button onclick="runPipeline()">Run Pipeline</button>
+
+<div class="log" id="log"></div>
+
+<script>
+
+function log(message){
+document.getElementById("log").innerHTML += message + "<br>";
+}
+
+function extractData(){
+let vehicles = Math.floor(Math.random()*140)+10;
+log("Extracted data: " + vehicles + " vehicles detected at Junction A.");
+return vehicles;
+}
+
+function processData(vehicleCount){
+let status = vehicleCount > 100 ? "Congested" : "Normal Flow";
+log("Traffic Status processed: " + status);
+return status;
+}
+
+function storeMetrics(status){
+log("Storing into database: Junction A is currently " + status);
+}
+
+function alertControl(status){
+if(status === "Congested"){
+log("ALERT: Rerouting recommended! Traffic congestion detected.");
+}else{
+log("No alerts. Traffic is flowing smoothly.");
+}
+}
+
+function runPipeline(){
+
+document.getElementById("log").innerHTML="";
+
+let vehicles = extractData();
+
+setTimeout(()=>{
+let status = processData(vehicles);
+
+setTimeout(()=>{
+storeMetrics(status);
+alertControl(status);
+},1000);
+
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>
